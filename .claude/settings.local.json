@@ -56,7 +56,10 @@
       "PowerShell($edge = \"C:\\\\Program Files \\(x86\\)\\\\Microsoft\\\\Edge\\\\Application\\\\msedge.exe\"; $out = \"C:\\\\Users\\\\augra\\\\AppData\\\\Local\\\\Temp\\\\proc-full.png\"; if\\(Test-Path $out\\){ Remove-Item $out -Force }; & $edge --headless --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=1600,1000 --screenshot=\"$out\" \"http://localhost:3000/\" 2>$null; Start-Sleep -Seconds 3; if\\(Test-Path $out\\){ $img=Get-Item $out; Add-Type -AssemblyName System.Drawing; $bmp=[System.Drawing.Image]::FromFile\\($out\\); Write-Output \\(\"OK {0} bytes, {1}x{2}\" -f $img.Length,$bmp.Width,$bmp.Height\\); $bmp.Dispose\\(\\) } else { Write-Output \"no screenshot\" })",
       "PowerShell($chrome = \"C:\\\\Program Files\\\\Google\\\\Chrome\\\\Application\\\\chrome.exe\"; $out = \"C:\\\\Users\\\\augra\\\\AppData\\\\Local\\\\Temp\\\\proc-c.png\"; $prof = \"C:\\\\Users\\\\augra\\\\AppData\\\\Local\\\\Temp\\\\hl-prof\"; if\\(Test-Path $out\\){ Remove-Item $out -Force }; $p = Start-Process -FilePath $chrome -ArgumentList @\\(\"--headless=new\",\"--disable-gpu\",\"--no-sandbox\",\"--hide-scrollbars\",\"--force-device-scale-factor=1\",\"--user-data-dir=$prof\",\"--window-size=1600,1000\",\"--screenshot=$out\",\"http://localhost:3000/\"\\) -NoNewWindow -PassThru -Wait; Start-Sleep -Seconds 2; if\\(Test-Path $out\\){ Write-Output \"OK $\\(\\(Get-Item $out\\).Length\\) bytes\" } else { Write-Output \"FAIL exit=$\\($p.ExitCode\\)\" })",
       "PowerShell(npm install *)",
-      "PowerShell(cd \"C:\\\\Users\\\\augra\\\\OneDrive\\\\Desktop\\\\site-dezmil\"; $r = curl.exe -s -o NUL -w \"%{http_code}\" \"http://localhost:3000/\"; Write-Output \"http=$r\"; Start-Sleep -Seconds 3; node \"_shot.js\" 2>&1 | Select-Object -Last 5)"
+      "PowerShell(cd \"C:\\\\Users\\\\augra\\\\OneDrive\\\\Desktop\\\\site-dezmil\"; $r = curl.exe -s -o NUL -w \"%{http_code}\" \"http://localhost:3000/\"; Write-Output \"http=$r\"; Start-Sleep -Seconds 3; node \"_shot.js\" 2>&1 | Select-Object -Last 5)",
+      "Bash(npm view *)",
+      "Bash(npm ls *)",
+      "Bash(npm audit *)"
     ]
   }
 }
